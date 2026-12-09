@@ -22,7 +22,6 @@
  ***************************************************************************/
 """
 import os.path
-from pkg_resources import resource_filename
 
 from qgis.core import QgsApplication
 
@@ -55,7 +54,7 @@ class VariableSelectorPlugin():
         self.plugin_dir = os.path.dirname(__file__)
         # initialize locale
         locale = QSettings().value('locale/userLocale')[0:2]
-        locale_path = resource_filename("variable_selector", "i18n/{}.qm".format(locale))
+        locale_path = os.path.join(self.plugin_dir, "i18n", "{}.qm".format(locale))
 
         if os.path.exists(locale_path):
             self.translator = QTranslator()
