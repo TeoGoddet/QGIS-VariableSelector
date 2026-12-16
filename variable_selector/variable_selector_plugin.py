@@ -25,13 +25,11 @@ import os.path
 
 from qgis.core import QgsApplication
 
-from PyQt5.QtCore import QSettings, QTranslator, qVersion, QCoreApplication
-from PyQt5.QtWidgets import QAction
+from qgis.PyQt.QtCore import QSettings, QTranslator, qVersion, QCoreApplication
+from qgis.PyQt.QtWidgets import QAction
 
 from .core import DimensionsManager
 
-# Initialize Qt resources from file resources.py
-from .resources import *  # noqa: F401 F403
 # Import the code for the dialog
 from .gui.actions import VariableSelectorAction
 from .gui.settings_dialog import SettingsDialog
@@ -146,6 +144,6 @@ class VariableSelectorPlugin():
 
     def showSettings(self):
         dlg = SettingsDialog(self.manager)
-        result = dlg.exec_()
+        result = dlg.exec()
         if result:
             self.resetSelectors()
